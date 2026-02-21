@@ -63,7 +63,7 @@ const Dashboard: React.FC = () => {
           {/* Quick Actions */}
           <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
             <h3 className="font-bold text-slate-900 mb-6">Quick Actions</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <button
                 onClick={() => navigate('/register')}
                 className="p-4 rounded-xl border border-slate-200 hover:border-primary hover:bg-blue-50 transition-all group cursor-pointer text-left active:scale-[0.98]"
@@ -79,6 +79,14 @@ const Dashboard: React.FC = () => {
                 <span className="material-symbols-outlined text-emerald-500 mb-2 text-2xl">group</span>
                 <p className="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Patient Directory</p>
                 <p className="text-[10px] text-slate-400 mt-1">Browse all patient records</p>
+              </button>
+              <button
+                onClick={() => navigate('/appointments')}
+                className="p-4 rounded-xl border border-slate-200 hover:border-primary hover:bg-blue-50 transition-all group cursor-pointer text-left active:scale-[0.98]"
+              >
+                <span className="material-symbols-outlined text-purple-500 mb-2 text-2xl">event_available</span>
+                <p className="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">Appointment System</p>
+                <p className="text-[10px] text-slate-400 mt-1">Manage patient appointments</p>
               </button>
               {user?.role === 'super_admin' && (
                 <button

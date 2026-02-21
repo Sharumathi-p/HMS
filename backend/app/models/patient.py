@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Date, Boolean, DateTime, ForeignKey, Sequence
 from sqlalchemy.sql import func
+from sqlalchemy.orm import relationship
 from ..database import Base
 import enum
 
@@ -77,6 +78,9 @@ class Patient(Base):
     updated_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), index=True)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    # Relationships
+    appointments = relationship("Appointment", back_populates="patient")
 
     @property
     def full_name(self) -> str:

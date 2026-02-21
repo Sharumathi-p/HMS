@@ -15,6 +15,7 @@ import UserManagement from './pages/UserManagement';
 import StaffDirectory from './pages/StaffDirectory';
 import Profile from './pages/Profile';
 import HospitalSetup from './pages/HospitalSetup';
+import Appointments from './pages/Appointments';
 
 const App: React.FC = () => {
   return (
@@ -39,6 +40,7 @@ const App: React.FC = () => {
             <Route path="/patients" element={<PatientList />} />
             <Route path="/patients/:id" element={<PatientDetail />} />
             <Route path="/patients/:id/id-card" element={<PatientIdCard />} />
+            <Route path="/appointments" element={<Appointments />} />
             <Route path="/staff" element={<StaffDirectory />} />
             <Route path="/user-management" element={<UserManagement />} />
             <Route path="/hospital-setup" element={<HospitalSetup />} />
